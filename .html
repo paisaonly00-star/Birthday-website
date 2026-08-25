@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1.0">
+
+<meta name="theme-color" content="#111116">
+
+<title>For Vaishnavi — by A R P I T</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#111116;
+    color:#f7f4ee;
+    font-family:Arial,Helvetica,sans-serif;
+    overflow-x:hidden;
+}
+
+button{
+    font:inherit;
+}
+
+::selection{
+    background:#e8b7cc;
+    color:#111116;
+}
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+:root{
+    --bg:#111116;
+    --bg2:#17171e;
+    --card:#ffffff08;
+    --border:#ffffff14;
+    --text:#f7f4ee;
+    --muted:#9999a5;
+    --soft:#e8b7cc;
+    --lav:#c5b8ee;
+    --green:#b8d8c2;
+}
+
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-10;
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            #c5b8ee12,
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            #e8b7cc10,
+            transparent 30%
+        ),
+        #111116;
+}
+
+.grain{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:100;
+    opacity:.035;
+    background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+/* =====================================================
+   STARS
+===================================================== */
+
+#stars{
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    border-radius:50%;
+    background:#fff;
+    opacity:.3;
+    animation:twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:.1;
+        transform:scale(.7);
+    }
+
+    50%{
+        opacity:.8;
+        transform:scale(1.5);
+    }
+}
+
+
+/* =====================================================
+   NAV
+===================================================== */
+
+.nav{
+    position:fixed;
+    top:18px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(92%,720px);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:12px 16px;
+
+    border:1px solid var(--border);
+    border-radius:100px;
+
+    background:#111116b8;
+    backdrop-filter:blur(20px);
+
+    z-index:50;
+}
+
+.logo{
+    font-size:12px;
+    letter-spacing:.25em;
+    font-weight:600;
+}
+
+.nav-status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+}
+
+.status-dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#b8d8c2;
+    box-shadow:0 0 12px #b8d8c2;
+}
+
+
+/* =====================================================
+   COMMON
+===================================================== */
+
+section{
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:110px 18px 70px;
+
+    position:relative;
+}
+
+.container{
+    width:min(100%,900px);
+    margin:auto;
+}
+
+.eyebrow{
+    font-size:10px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--soft);
+    margin-bottom:20px;
+}
+
+h1,h2,h3{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;
+}
+
+h1{
+    font-size:clamp(65px,14vw,145px);
+    line-height:.78;
+    letter-spacing:-.07em;
+}
+
+h2{
+    font-size:clamp(45px,7vw,78px);
+    line-height:.9;
+    letter-spacing:-.05em;
+}
+
+p{
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.small{
+    font-size:13px;
+}
+
+.center{
+    text-align:center;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+    text-align:center;
+}
+
+.moon{
+    width:100px;
+    height:100px;
+
+    border-radius:50%;
+
+    background:#f5ead2;
+
+    margin:0 auto 55px;
+
+    box-shadow:
+        0 0 45px #f5ead244,
+        0 0 120px #f5ead211;
+
+    position:relative;
+}
+
+.moon:after{
+    content:"";
+
+    position:absolute;
+
+    width:92px;
+    height:92px;
+
+    border-radius:50%;
+
+    background:#111116;
+
+    left:24px;
+    top:-9px;
+}
+
+.hero h1 span{
+    color:var(--soft);
+}
+
+.hero-description{
+    max-width:480px;
+    margin:35px auto 0;
+    font-size:15px;
+}
+
+.start-btn{
+    margin-top:35px;
+
+    border:1px solid var(--border);
+    background:#ffffff08;
+
+    color:white;
+
+    padding:13px 21px;
+
+    border-radius:100px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.start-btn:hover{
+    transform:translateY(-3px);
+    background:#ffffff10;
+}
+
+.scroll{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    color:#686873;
+
+    font-size:9px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+}
+
+
+/* =====================================================
+   INTRO CARD
+===================================================== */
+
+.intro-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.note{
+    padding:35px;
+
+    border:1px solid var(--border);
+
+    background:#ffffff05;
+
+    position:relative;
+}
+
+.note:before{
+    content:"";
+
+    position:absolute;
+
+    top:-1px;
+    left:-1px;
+
+    width:45px;
+    height:45px;
+
+    border-top:1px solid var(--soft);
+    border-left:1px solid var(--soft);
+}
+
+.note p{
+    font-size:15px;
+}
+
+.signature{
+    margin-top:25px;
+
+    font-family:cursive;
+
+    color:var(--soft);
+
+    font-size:27px;
+}
+
+
+/* =====================================================
+   GAME HEADER
+===================================================== */
+
+.game-header{
+    margin-bottom:35px;
+}
+
+.game-number{
+    color:#666671;
+    font-size:10px;
+    letter-spacing:.2em;
+    margin-bottom:12px;
+}
+
+
+/* =====================================================
+   BALLOON GAME
+===================================================== */
+
+.balloon-game{
+    display:grid;
+    grid-template-columns:230px 1fr;
+    gap:35px;
+    align-items:center;
+}
+
+.score{
+    margin-top:25px;
+
+    display:flex;
+    align-items:baseline;
+    gap:7px;
+}
+
+.score-number{
+    font-family:Georgia,serif;
+    font-size:55px;
+    color:var(--soft);
+}
+
+.score span{
+    color:#777782;
+    font-size:11px;
+}
+
+.balloon-area{
+    height:500px;
+
+    border:1px solid var(--border);
+
+    background:#ffffff03;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.balloon{
+    position:absolute;
+
+    width:58px;
+    height:72px;
+
+    border-radius:
+        50% 50%
+        48% 48%
+        45% 45%;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    animation:float 3.5s ease-in-out infinite;
+}
+
+.balloon:hover{
+    transform:scale(1.08);
+}
+
+.balloon:after{
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    top:70px;
+
+    width:1px;
+    height:70px;
+
+    background:#aaa7;
+}
+
+.b1{
+    left:12%;
+    top:16%;
+    background:#e8b7cc;
+}
+
+.b2{
+    left:44%;
+    top:12%;
+    background:#c5b8ee;
+    animation-delay:.5s;
+}
+
+.b3{
+    right:12%;
+    top:26%;
+    background:#d6c890;
+    animation-delay:1s;
+}
+
+.b4{
+    left:25%;
+    bottom:15%;
+    background:#b8d8c2;
+    animation-delay:1.4s;
+}
+
+.b5{
+    right:25%;
+    bottom:10%;
+    background:#d6a88d;
+    animation-delay:1.8s;
+}
+
+@keyframes float{
+    0%,100%{
+        margin-top:0;
+        transform:rotate(-2deg);
+    }
+
+    50%{
+        margin-top:-18px;
+        transform:rotate(3deg);
+    }
+}
+
+.popped{
+    animation:pop .3s forwards!important;
+}
+
+@keyframes pop{
+    0%{
+        transform:scale(1);
+        opacity:1;
+    }
+
+    50%{
+        transform:scale(1.5);
+    }
+
+    100%{
+        transform:scale(0);
+        opacity:0;
+    }
+}
+
+.balloon-message{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    transition:.3s;
+}
+
+.balloon-message.active{
+    opacity:1;
+}
+
+.message-box{
+    max-width:330px;
+
+    padding:25px;
+
+    background:#16161ddd;
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(20px);
+
+    text-align:center;
+}
+
+.message-box h3{
+    font-size:29px;
+    color:var(--soft);
+
+    margin-bottom:8px;
+}
+
+
+/* =====================================================
+   QUIZ
+===================================================== */
+
+.quiz{
+    max-width:650px;
+    margin:auto;
+}
+
+.quiz-card{
+    border:1px solid var(--border);
+    background:#ffffff05;
+
+    padding:35px;
+
+    text-align:center;
+}
+
+.quiz-progress{
+    height:2px;
+
+    background:#ffffff10;
+
+    margin-bottom:30px;
+}
+
+.quiz-progress div{
+    width:0;
+    height:100%;
+
+    background:var(--soft);
+
+    transition:.4s;
+}
+
+.question{
+    font-family:Georgia,serif;
+    font-size:30px;
+    line-height:1.15;
+
+    margin-bottom:30px;
+}
+
+.answers{
+    display:grid;
+    gap:9px;
+}
+
+.answer{
+    width:100%;
+
+    padding:14px 16px;
+
+    background:#ffffff06;
+
+    border:1px solid var(--border);
+
+    color:#ddd;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.answer:hover{
+    background:#ffffff0d;
+    border-color:#ffffff28;
+    transform:translateY(-2px);
+}
+
+.quiz-result{
+    display:none;
+}
+
+.quiz-result.show{
+    display:block;
+}
+
+.quiz-score{
+    font-family:Georgia,serif;
+    font-size:70px;
+    color:var(--soft);
+}
+
+
+/* =====================================================
+   MYSTERY GIFTS
+===================================================== */
+
+.gifts{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:35px;
+}
+
+.gift{
+    min-height:240px;
+
+    border:1px solid var(--border);
+
+    background:#ffffff05;
+
+    cursor:pointer;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    transition:.35s;
+
+    position:relative;
+    overflow:hidden;
+}
+
+.gift:hover{
+    transform:translateY(-7px);
+    background:#ffffff0a;
+}
+
+.gift-icon{
+    font-size:40px;
+    margin-bottom:18px;
+}
+
+.gift-number{
+    font-size:10px;
+    letter-spacing:.2em;
+    color:#777783;
+}
+
+.gift-result{
+    display:none;
+
+    text-align:center;
+    padding:20px;
+}
+
+.gift.opened .gift-front{
+    display:none;
+}
+
+.gift.opened .gift-result{
+    display:block;
+}
+
+.gift-result strong{
+    display:block;
+
+    font-family:Georgia,serif;
+
+    font-size:25px;
+
+    color:var(--soft);
+
+    margin-bottom:8px;
+}
+
+
+/* =====================================================
+   EXCUSE GENERATOR
+===================================================== */
+
+.excuse{
+    max-width:650px;
+    margin:auto;
+
+    text-align:center;
+}
+
+.excuse-card{
+    min-height:200px;
+
+    border:1px solid var(--border);
+
+    background:#ffffff05;
+
+    padding:40px 25px;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+}
+
+.excuse-text{
+    font-family:Georgia,serif;
+
+    font-size:30px;
+
+    line-height:1.2;
+
+    max-width:520px;
+
+    margin-bottom:25px;
+}
+
+.generate{
+    border:1px solid var(--border);
+
+    background:#ffffff08;
+
+    color:#fff;
+
+    padding:12px 20px;
+
+    border-radius:100px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.generate:hover{
+    transform:translateY(-3px);
+}
+
+
+/* =====================================================
+   CAKE
+===================================================== */
+
+.cake-section{
+    text-align:center;
+}
+
+.cake{
+    width:280px;
+    height:260px;
+
+    position:relative;
+
+    margin:45px auto;
+}
+
+.plate{
+    position:absolute;
+
+    bottom:20px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:280px;
+    height:18px;
+
+    border-radius:50%;
+
+    background:#ffffff0c;
+
+    border:1px solid var(--border);
+}
+
+.layer{
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    border-radius:13px;
+}
+
+.bottom-layer{
+    width:230px;
+    height:70px;
+
+    bottom:35px;
+
+    background:#7b4f62;
+}
+
+.middle-layer{
+    width:190px;
+    height:60px;
+
+    bottom:92px;
+
+    background:#9b657e;
+}
+
+.top-layer{
+    width:150px;
+    height:52px;
+
+    bottom:143px;
+
+    background:#ba849b;
+}
+
+.icing{
+    position:absolute;
+
+    top:-4px;
+    left:0;
+
+    width:100%;
+    height:12px;
+
+    border-radius:50%;
+
+    background:#f7dfe5;
+}
+
+.candle{
+    position:absolute;
+
+    z-index:5;
+
+    bottom:195px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:11px;
+    height:45px;
+
+    border-radius:5px;
+
+    background:var(--lav);
+}
+
+.flame{
+    position:absolute;
+
+    width:17px;
+    height:23px;
+
+    left:50%;
+    top:-21px;
+
+    transform:
+        translateX(-50%)
+        rotate(45deg);
+
+    border-radius:
+        50% 50%
+        50% 10%;
+
+    background:#f5c96a;
+
+    box-shadow:
+        0 0 25px #f5c96a77;
+
+    animation:flicker .35s infinite alternate;
+}
+
+@keyframes flicker{
+    to{
+        transform:
+            translateX(-50%)
+            rotate(48deg)
+            scale(1.12);
+    }
+}
+
+.flame.off{
+    display:none;
+}
+
+.cut .middle-layer{
+    animation:moveCake .7s forwards;
+}
+
+.cut .top-layer{
+    animation:moveTop .7s forwards;
+}
+
+@keyframes moveCake{
+    to{
+        transform:
+            translateX(calc(-50% + 20px))
+            rotate(3deg);
+    }
+}
+
+@keyframes moveTop{
+    to{
+        transform:
+            translateX(calc(-50% + 26px))
+            rotate(4deg);
+    }
+}
+
+.cake-status{
+    color:var(--muted);
+    min-height:25px;
+}
+
+.cake-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    border:1px solid var(--border);
+
+    background:#ffffff08;
+
+    color:#fff;
+
+    padding:13px 20px;
+
+    border-radius:100px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.btn.primary{
+    background:#e8b7cc;
+    color:#17141a;
+    border-color:transparent;
+}
+
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+.final{
+    text-align:center;
+}
+
+.final-symbol{
+    width:150px;
+    height:150px;
+
+    border:1px solid #ffffff16;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin:0 auto 40px;
+
+    font-size:55px;
+
+    box-shadow:
+        0 0 80px #e8b7cc0d;
+}
+
+.final h2 span{
+    color:var(--soft);
+}
+
+.final-text{
+    max-width:500px;
+
+    margin:25px auto;
+
+    font-size:15px;
+}
+
+.signature-big{
+    font-family:cursive;
+
+    font-size:42px;
+
+    color:var(--soft);
+
+    margin-top:30px;
+}
+
+.secret{
+    margin:25px auto 0;
+
+    max-width:470px;
+
+    opacity:0;
+
+    max-height:0;
+
+    overflow:hidden;
+
+    transform:translateY(15px);
+
+    transition:
+        opacity .7s,
+        transform .7s,
+        max-height .7s;
+}
+
+.secret.show{
+    opacity:1;
+    max-height:300px;
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+.confetti{
+    position:fixed;
+
+    top:-20px;
+
+    z-index:200;
+
+    pointer-events:none;
+
+    animation:fall 3.2s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity:0;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:700px){
+
+    .nav{
+        top:10px;
+        padding:11px 14px;
+    }
+
+    .nav-status span:last-child{
+        display:none;
+    }
+
+    section{
+        padding:100px 16px 60px;
+    }
+
+    .intro-grid{
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .note{
+        padding:27px 22px;
+    }
+
+    .balloon-game{
+        grid-template-columns:1fr;
+        gap:25px;
+    }
+
+    .balloon-area{
+        height:450px;
+    }
+
+    .gifts{
+        grid-template-columns:1fr;
+    }
+
+    .gift{
+        min-height:180px;
+    }
+
+    .quiz-card{
+        padding:25px 18px;
+    }
+
+    .question{
+        font-size:25px;
+    }
+
+    .excuse-text{
+        font-size:25px;
+    }
+
+    .cake{
+        transform:scale(.88);
+        margin-top:30px;
+        margin-bottom:25px;
+    }
+
+    h2{
+        font-size:46px;
+    }
+}
+
+@media(max-width:380px){
+
+    h1{
+        font-size:59px;
+    }
+
+    h2{
+        font-size:42px;
+    }
+
+    .balloon-area{
+        height:420px;
+    }
+
+    .balloon{
+        width:50px;
+        height:64px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="background"></div>
+<div id="stars"></div>
+<div class="grain"></div>
+
+
+<!-- =====================================================
+     NAV
+===================================================== -->
+
+<nav class="nav">
+
+    <div class="logo">
+        A R P I T
+    </div>
+
+    <div class="nav-status">
+        <span class="status-dot"></span>
+        <span>birthday mode</span>
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+<div class="container">
+
+    <div class="moon"></div>
+
+    <div class="eyebrow">
+        a tiny website for a big day
+    </div>
+
+    <h1>
+        Happy<br>
+        <span>Birthday</span><br>
+        Vaishnavi
+    </h1>
+
+    <p class="hero-description">
+
+        I could have just sent a message...
+
+        <br>
+
+        But where's the fun in that?
+
+        <br><br>
+
+        So I made you an entire little
+        corner of the internet.
+
+    </p>
+
+    <button
+        class="start-btn"
+        onclick="go('intro')">
+
+        enter the chaos ↓
+
+    </button>
+
+</div>
+
+<div class="scroll">
+    scroll
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     INTRO
+===================================================== -->
+
+<section id="intro">
+
+<div class="container">
+
+    <div class="intro-grid">
+
+        <div>
+
+            <div class="eyebrow">
+                01 / the official note
+            </div>
+
+            <h2>
+                Dear<br>
+                Vaishnavi.
+            </h2>
+
+            <p style="margin-top:25px">
+
+                Warning: this website contains
+                unnecessary amounts of birthday
+                nonsense.
+
+            </p>
+
+        </div>
+
+
+        <div class="note">
+
+            <p>
+
+                Happy Birthday! ♡
+
+                <br><br>
+
+                I hope this year brings you
+                good memories, random happiness,
+                peaceful days and enough reasons
+                to laugh at completely stupid
+                things.
+
+                <br><br>
+
+                And because a normal birthday
+                message felt far too normal...
+
+                <br><br>
+
+                You now have games.
+
+                Unfortunately, you have to
+                play them.
+
+            </p>
+
+            <div class="signature">
+                — A R P I T
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     GAME 1
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+    <div class="game-header">
+
+        <div class="game-number">
+            GAME 01
+        </div>
+
+        <div class="eyebrow">
+            pop pop pop
+        </div>
+
+        <h2>
+            Pop the<br>
+            nonsense.
+        </h2>
+
+        <p style="margin-top:20px">
+            Every balloon contains a completely
+            unnecessary birthday message.
+        </p>
+
+    </div>
+
+
+    <div class="balloon-game">
+
+        <div>
+
+            <p class="small">
+                Find all five.
+            </p>
+
+            <div class="score">
+
+                <div
+                    class="score-number"
+                    id="balloonScore">
+
+                    0
+
+                </div>
+
+                <span>
+                    / 5
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="balloon-area">
+
+            <div
+                class="balloon b1"
+                onclick="popBalloon(this,0)">
+            </div>
+
+            <div
+                class="balloon b2"
+                onclick="popBalloon(this,1)">
+            </div>
+
+            <div
+                class="balloon b3"
+                onclick="popBalloon(this,2)">
+            </div>
+
+            <div
+                class="balloon b4"
+                onclick="popBalloon(this,3)">
+            </div>
+
+            <div
+                class="balloon b5"
+                onclick="popBalloon(this,4)">
+            </div>
+
+
+            <div
+                class="balloon-message"
+                id="balloonMessage">
+
+                <div class="message-box">
+
+                    <h3 id="balloonTitle">
+                        hehe
+                    </h3>
+
+                    <p id="balloonText"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     GAME 2 QUIZ
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+    <div class="quiz">
+
+        <div class="game-header">
+
+            <div class="game-number">
+                GAME 02
+            </div>
+
+            <div class="eyebrow">
+                very serious research
+            </div>
+
+            <h2>
+                How well do<br>
+                you know Vaishnavi?
+            </h2>
+
+        </div>
+
+
+        <div class="quiz-card">
+
+            <div class="quiz-progress">
+                <div id="progress"></div>
+            </div>
+
+            <div id="quizQuestion">
+
+            </div>
+
+            <div
+                class="answers"
+                id="answers">
+
+            </div>
+
+            <div
+                class="quiz-result"
+                id="quizResult">
+
+                <div class="quiz-score"
+                     id="quizScore">
+                    0
+                </div>
+
+                <p id="quizComment"></p>
+
+                <br>
+
+                <button
+                    class="btn"
+                    onclick="restartQuiz()">
+
+                    try again
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     GAME 3 GIFTS
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+    <div class="game-header">
+
+        <div class="game-number">
+            GAME 03
+        </div>
+
+        <div class="eyebrow">
+            definitely not a scam
+        </div>
+
+        <h2>
+            Pick a<br>
+            mystery gift.
+        </h2>
+
+        <p style="margin-top:20px">
+            There are three gifts.
+            One is useful. Probably.
+        </p>
+
+    </div>
+
+
+    <div class="gifts">
+
+        <div
+            class="gift"
+            onclick="openGift(this,0)">
+
+            <div class="gift-front">
+
+                <div class="gift-icon">
+                    🎁
+                </div>
+
+                <div class="gift-number">
+                    GIFT 01
+                </div>
+
+            </div>
+
+            <div class="gift-result">
+
+                <strong>
+                    Unlimited Cake
+                </strong>
+
+                <p>
+                    Okay, not literally.
+                    But you deserve it.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="gift"
+            onclick="openGift(this,1)">
+
+            <div class="gift-front">
+
+                <div class="gift-icon">
+                    🎁
+                </div>
+
+                <div class="gift-number">
+                    GIFT 02
+                </div>
+
+            </div>
+
+            <div class="gift-result">
+
+                <strong>
+                    One Free Pass
+                </strong>
+
+                <p>
+                    You may ignore one
+                    annoying person today.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="gift"
+            onclick="openGift(this,2)">
+
+            <div class="gift-front">
+
+                <div class="gift-icon">
+                    🎁
+                </div>
+
+                <div class="gift-number">
+                    GIFT 03
+                </div>
+
+            </div>
+
+            <div class="gift-result">
+
+                <strong>
+                    Main Character
+                </strong>
+
+                <p>
+                    Congratulations.
+                    Today everything revolves
+                    around you.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     GAME 4 EXCUSE GENERATOR
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+    <div class="excuse">
+
+        <div class="game-header">
+
+            <div class="game-number">
+                GAME 04
+            </div>
+
+            <div class="eyebrow">
+                completely legitimate
+            </div>
+
+            <h2>
+                Birthday<br>
+                excuse generator.
+            </h2>
+
+        </div>
+
+
+        <div class="excuse-card">
+
+            <div
+                class="excuse-text"
+                id="excuse">
+
+                “I can't do it today.
+                It's my birthday.”
+
+            </div>
+
+            <button
+                class="generate"
+                onclick="generateExcuse()">
+
+                generate excuse ↻
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CAKE
+===================================================== -->
+
+<section class="cake-section">
+
+<div class="container">
+
+    <div class="eyebrow">
+        GAME 05 / THE IMPORTANT ONE
+    </div>
+
+    <h2>
+        Make a wish.
+    </h2>
+
+    <p style="margin-top:20px">
+
+        Close your eyes.
+
+        <br>
+
+        Make the wish.
+
+        <br>
+
+        Don't tell A R P I T.
+
+    </p>
+
+
+    <div
+        class="cake"
+        id="cake">
+
+        <div
+            class="candle"
+            id="candle">
+
+            <div
+                class="flame"
+                id="flame">
+            </div>
+
+        </div>
+
+
+        <div class="layer top-layer">
+            <div class="icing"></div>
+        </div>
+
+        <div class="layer middle-layer">
+            <div class="icing"></div>
+        </div>
+
+        <div class="layer bottom-layer">
+            <div class="icing"></div>
+        </div>
+
+        <div class="plate"></div>
+
+    </div>
+
+
+    <div
+        class="cake-status"
+        id="cakeStatus">
+
+        🕯️ The candle is waiting...
+
+    </div>
+
+
+    <div class="cake-buttons">
+
+        <button
+            class="btn primary"
+            id="wishButton"
+            onclick="makeWish()">
+
+            make my wish ✨
+
+        </button>
+
+        <button
+            class="btn"
+            id="cutButton"
+            onclick="cutCake()"
+            style="display:none">
+
+            cut the cake 🍰
+
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL
+===================================================== -->
+
+<section class="final">
+
+<div class="container">
+
+    <div class="final-symbol">
+        ♡
+    </div>
+
+    <div class="eyebrow">
+        final page
+    </div>
+
+    <h2>
+        That's all,<br>
+        <span>Vaishnavi.</span>
+    </h2>
+
+    <p class="final-text">
+
+        Another year has officially
+        been unlocked.
+
+        <br><br>
+
+        May the next chapter be full
+        of laughter, good people,
+        unexpected happiness and
+        memories worth keeping.
+
+    </p>
+
+
+    <div class="signature-big">
+        A R P I T
+    </div>
+
+
+    <button
+        class="btn"
+        style="margin-top:25px"
+        onclick="showSecret()">
+
+        one last thing...
+
+    </button>
+
+
+    <div
+        class="secret"
+        id="secret">
+
+        <p>
+
+            If you reached this far,
+            congratulations.
+
+            <br><br>
+
+            You officially survived
+            the most unnecessarily
+            complicated birthday wish
+            ever made.
+
+            😂
+
+            <br><br>
+
+            Happy Birthday,
+            Vaishnavi. ♡
+
+            <br><br>
+
+            — A R P I T
+
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* =====================================================
+   STARS
+===================================================== */
+
+const stars =
+document.getElementById("stars");
+
+for(let i=0;i<100;i++){
+
+    const s=document.createElement("div");
+
+    s.className="star";
+
+    s.style.left=
+        Math.random()*100+"%";
+
+    s.style.top=
+        Math.random()*100+"%";
+
+    s.style.animationDelay=
+        Math.random()*4+"s";
+
+    stars.appendChild(s);
+}
+
+
+/* =====================================================
+   SCROLL
+===================================================== */
+
+function go(id){
+
+    document
+        .getElementById(id)
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+
+
+/* =====================================================
+   BALLOONS
+===================================================== */
+
+const balloonMessages=[
+
+    [
+        "Important news.",
+        "You are officially one year older. The good news is nobody can stop you from eating cake."
+    ],
+
+    [
+        "Breaking news.",
+        "Scientists have confirmed that birthdays are legally allowed to last longer than one day."
+    ],
+
+    [
+        "Emergency.",
+        "Your responsibilities have been temporarily suspended. Please enjoy cake immediately."
+    ],
+
+    [
+        "Achievement unlocked.",
+        "You survived another year of being yourself. Honestly, impressive."
+    ],
+
+    [
+        "Final balloon.",
+        "A R P I T officially wishes you the happiest birthday. ♡"
+    ]
+
+];
+
+let popped=0;
+
+function popBalloon(el,index){
+
+    if(el.classList.contains("popped"))
+        return;
+
+    el.classList.add("popped");
+
+    popped++;
+
+    document
+        .getElementById("balloonScore")
+        .textContent=popped;
+
+    document
+        .getElementById("balloonTitle")
+        .textContent=
+        balloonMessages[index][0];
+
+    document
+        .getElementById("balloonText")
+        .textContent=
+        balloonMessages[index][1];
+
+    const box=
+        document.getElementById("balloonMessage");
+
+    box.classList.add("active");
+
+    setTimeout(()=>{
+        box.classList.remove("active");
+    },2300);
+
+    if(popped===5){
+
+        setTimeout(()=>{
+            confetti();
+        },500);
+
+    }
+
+}
+
+
+/* =====================================================
+   QUIZ
+===================================================== */
+
+const questions=[
+
+    {
+        q:"What should Vaishnavi receive today?",
+        a:[
+            "A boring lecture",
+            "Cake",
+            "More homework",
+            "A tax bill"
+        ],
+        correct:1
+    },
+
+    {
+        q:"What is today's most important activity?",
+        a:[
+            "Checking emails",
+            "Cleaning the room",
+            "Eating birthday cake",
+            "Doing absolutely nothing"
+        ],
+        correct:2
+    },
+
+    {
+        q:"Who made this unnecessarily complicated website?",
+        a:[
+            "NASA",
+            "The internet",
+            "A mysterious engineer",
+            "A R P I T"
+        ],
+        correct:3
+    },
+
+    {
+        q:"What should Vaishnavi do on her birthday?",
+        a:[
+            "Smile",
+            "Have fun",
+            "Eat cake",
+            "All of the above"
+        ],
+        correct:3
+    }
+
+];
+
+let currentQuestion=0;
+let quizScore=0;
+
+function loadQuiz(){
+
+    const q=questions[currentQuestion];
+
+    document
+        .getElementById("progress")
+        .style.width=
+        ((currentQuestion)/questions.length*100)+"%";
+
+    document
+        .getElementById("quizQuestion")
+        .innerHTML=
+        `<div class="question">${q.q}</div>`;
+
+    const answers=
+        document.getElementById("answers");
+
+    answers.innerHTML="";
+
+    q.a.forEach((answer,index)=>{
+
+        const btn=
+            document.createElement("button");
+
+        btn.className="answer";
+
+        btn.textContent=answer;
+
+        btn.onclick=()=>{
+            answerQuestion(index);
+        };
+
+        answers.appendChild(btn);
+
+    });
+
+}
+
+function answerQuestion(index){
+
+    if(index===questions[currentQuestion].correct){
+
+        quizScore++;
+
+        confetti();
+
+    }
+
+    currentQuestion++;
+
+    if(currentQuestion>=questions.length){
+
+        document
+            .getElementById("quizQuestion")
+            .style.display="none";
+
+        document
+            .getElementById("answers")
+            .style.display="none";
+
+        document
+            .querySelector(".quiz-progress")
+            .style.display="none";
+
+        const result=
+            document.getElementById("quizResult");
+
+        result.classList.add("show");
+
+        document
+            .getElementById("quizScore")
+            .textContent=
+            quizScore+"/4";
+
+        let comment="";
+
+        if(quizScore===4)
+            comment=
+            "Perfect. Either you are a genius or the questions were suspiciously easy. 😂";
+
+        else if(quizScore>=2)
+            comment=
+            "Not bad. Vaishnavi might approve. Probably.";
+
+        else
+            comment=
+            "We are going to pretend this result never happened. 😭";
+
+        document
+            .getElementById("quizComment")
+            .textContent=comment;
+
+    }else{
+
+        loadQuiz();
+
+    }
+
+}
+
+function restartQuiz(){
+
+    currentQuestion=0;
+    quizScore=0;
+
+    document
+        .getElementById("quizQuestion")
+        .style.display="block";
+
+    document
+        .getElementById("answers")
+        .style.display="grid";
+
+    document
+        .querySelector(".quiz-progress")
+        .style.display="block";
+
+    document
+        .getElementById("quizResult")
+        .classList.remove("show");
+
+    loadQuiz();
+
+}
+
+loadQuiz();
+
+
+/* =====================================================
+   GIFTS
+===================================================== */
+
+function openGift(el,index){
+
+    if(el.classList.contains("opened"))
+        return;
+
+    el.classList.add("opened");
+
+    if(index===2)
+        confetti();
+
+}
+
+
+/* =====================================================
+   EXCUSE GENERATOR
+===================================================== */
+
+const excuses=[
+
+    "“I can't come today. I have extremely important birthday activities.”",
+
+    "“Sorry, my schedule is completely booked with cake.”",
+
+    "“I would help, but today I am the main character.”",
+
+    "“Unfortunately, I have reached my daily limit of responsibilities.”",
+
+    "“I can't. It's my birthday. Please respect the law.”",
+
+    "“My brain has officially entered birthday mode.”",
+
+    "“I'll do it tomorrow. Today I have cake-related business.”",
+
+    "“I was going to be productive, but then I remembered it's my birthday.”"
+
+];
+
+function generateExcuse(){
+
+    const text=
+        excuses[
+            Math.floor(
+                Math.random()*excuses.length
+            )
+        ];
+
+    const el=
+        document.getElementById("excuse");
+
+    el.style.opacity=0;
+
+    setTimeout(()=>{
+
+        el.textContent=text;
+
+        el.style.opacity=1;
+
+    },150);
+
+}
+
+
+/* =====================================================
+   CAKE
+===================================================== */
+
+let wished=false;
+let cakeCut=false;
+
+function makeWish(){
+
+    if(wished)
+        return;
+
+    wished=true;
+
+    document
+        .getElementById("flame")
+        .classList.add("off");
+
+    document
+        .getElementById("cakeStatus")
+        .textContent=
+        "✨ Wish made. Don't tell anyone what you wished for.";
+
+    document
+        .getElementById("wishButton")
+        .style.display="none";
+
+    setTimeout(()=>{
+
+        document
+            .getElementById("cutButton")
+            .style.display="inline-block";
+
+    },700);
+
+    confetti();
+
+}
+
+
+function cutCake(){
+
+    if(!wished || cakeCut)
+        return;
+
+    cakeCut=true;
+
+    document
+        .getElementById("cake")
+        .classList.add("cut");
+
+    document
+        .getElementById("cakeStatus")
+        .textContent=
+        "🍰 Cake successfully cut. Birthday mission complete.";
+
+    document
+        .getElementById("cutButton")
+        .textContent=
+        "cake cut ♡";
+
+    confetti();
+
+}
+
+
+/* =====================================================
+   SECRET
+===================================================== */
+
+function showSecret(){
+
+    document
+        .getElementById("secret")
+        .classList.add("show");
+
+    confetti();
+
+}
+
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+function confetti(){
+
+    const symbols=[
+        "✦",
+        "✧",
+        "♡",
+        "·",
+        "✿"
+    ];
+
+    for(let i=0;i<45;i++){
+
+        const c=
+            document.createElement("div");
+
+        c.className="confetti";
+
+        c.textContent=
+            symbols[
+                Math.floor(
+                    Math.random()*symbols.length
+                )
+            ];
+
+        c.style.left=
+            Math.random()*100+"vw";
+
+        c.style.fontSize=
+            (10+Math.random()*18)+"px";
+
+        c.style.color=
+            Math.random()>.5
+            ? "#e8b7cc"
+            : "#c5b8ee";
+
+        c.style.animationDelay=
+            Math.random()*.6+"s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },3800);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
